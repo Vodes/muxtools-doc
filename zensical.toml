@@ -59,7 +59,7 @@ exclude = [
     're:^(muxtools|vsmuxtools|vodesfunc)$',
     're:^muxtools\.(audio|helpers|helpers\.bsf|misc|muxing|subtitle|utils|utils\.binaries)$',
     're:^vsmuxtools\.(extension|utils|video|video\.encoders|video\.hdr)$',
-    're:^vodesfunc\.rescale_ext$',
+    're:^vodesfunc\.(rescale_ext|analysis)$',
     # This module can be documented by the custom page listed in nav.
     # "muxtools.helpers.bsf",
 ]

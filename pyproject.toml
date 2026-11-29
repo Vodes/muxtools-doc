@@ -17,3 +17,8 @@ griffe-pydantic = { git = "https://github.com/Vodes/griffe-pydantic.git", branch
 muxtools = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/muxtools.git" }
 vodesfunc = { git = "https://github.com/Vodes/vodesfunc.git" }
 vsmuxtools = { git = "https://github.com/Jaded-Encoding-Thaumaturgy/vs-muxtools.git" }
+vapoursynth-ffms2 = { index = "vs-wheels" }
+
+[[tool.uv.index]]
+name = "vs-wheels"
+url = "https://jaded-encoding-thaumaturgy.github.io/vs-wheels/simple"
