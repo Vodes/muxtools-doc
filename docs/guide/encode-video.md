@@ -163,3 +163,49 @@ IntermediaryEncoder(
 
 There's also a standalone [ProResIntermediary](/reference/vsmuxtools/video/encoders/intermediary/#vsmuxtools.video.encoders.intermediary.ProResIntermediary) class that automatically handles conversion to and from 422.<br>
 The approach may still be very flawed but it didn't cause issues at a quick glance.
+
+-------
+
+## Batch Encoding (Isolated Environments)
+
+Normally you can't just throw a heavy filter chain and encode into a `for` loop in a single script.<br>
+Everything ends up sharing one VapourSynth core, so caches, decoders, and plugin/GPU allocations pile up across episodes until you run out of memory.
+
+`vs_env` wraps each run in its own VapourSynth environment and tears the core, caches, and outputs down once it finishes.<br>
+You can use it either as a decorator or a context manager:
+
+```py
+from vsmuxtools import Setup, FileInfo, x265, sb265, mux, vs_env
+
+episodes = {
+    "01": FileInfo("ep01.m2ts"),
+    "02": FileInfo("ep02.m2ts"),
+}
+
+@vs_env(max_cache=32000)
+def encode(ep: str):
+    setup = Setup(ep)
+    src = episodes[ep].init_cut()
+    filtered = filter_chain(src)
+
+    video = x265(sb265(7, 13.5)).encode(filtered)
+    mux(video.to_track())
+
+for ep in episodes:
+    encode(ep)
+```
+
+Or inline in a loop:
+
+```py
+for ep in episodes:
+    with vs_env(max_cache=32000):
+        ...
+```
+
+`@vs_env` also works without parentheses if you don't need `threads`, `max_cache`, or `reserve` (which are forwarded to `vstools.core.set_affinity`, with CPU affinity restored on exit).<br>
+If your script is opened in a previewer like `vsview` or `vspreview`, `vs_env` just passes through to the previewer's active environment instead of tearing it down.
+
+!!! warning
+    Don't touch VapourSynth (`core.*`, clip indexing, etc.) at the top level of your script before entering `vs_env`.<br>
+    Creating `FileInfo` objects beforehand is fine since they only index lazily, but anything that initializes the default standalone core locks VapourSynth out of creating isolated environments.
