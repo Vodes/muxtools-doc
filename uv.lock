@@ -1589,8 +1589,8 @@ wheels = [
 
 [[package]]
 name = "vodesfunc"
-version = "1.14.0.dev12+gfd430cb"
-source = { git = "https://github.com/Vodes/vodesfunc.git#fd430cb1fefbb0de6dba72a48b297c8d3eb977a5" }
+version = "1.14.0"
+source = { git = "https://github.com/Vodes/vodesfunc.git#6c457561644716b70ce12896155db420221ed3f9" }
 dependencies = [
     { name = "packaging" },
     { name = "pydantic" },
