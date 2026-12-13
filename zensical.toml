@@ -169,6 +169,9 @@ show_signature_annotations = true
 extra = { show_undocumented_if_empty = true }
 show_symbol_type_heading = true
 show_symbol_type_toc = true
+relative_crossrefs = true
+scoped_crossrefs = true
+signature_crossrefs = true
 extensions = [{ griffe_pydantic = { schema = true } }]
 
 [project.markdown_extensions.pymdownx.highlight]
